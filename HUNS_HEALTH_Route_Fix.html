@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030407" id="metaThemeColor">
+<title>HUN'S HEALTH // LIQUID GLASS OS</title>
+<style>
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --bg-deep: #030407;
+  --stage-bg: radial-gradient(circle at 50% 0%, #0d1b33 0%, #030407 75%);
+  --orb-1: radial-gradient(circle, rgba(56, 189, 248, 0.42), rgba(59, 130, 246, 0.08) 70%, transparent);
+  --orb-2: radial-gradient(circle, rgba(52, 211, 153, 0.28), rgba(16, 185, 129, 0.05) 70%, transparent);
+  --orb-3: radial-gradient(circle, rgba(139, 92, 246, 0.24), transparent 70%);
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 55%, rgba(255, 255, 255, 0.07) 100%);
+  --glass-hi-bg: linear-gradient(145deg, rgba(125, 211, 252, 0.18) 0%, rgba(255, 255, 255, 0.05) 60%, rgba(125, 211, 252, 0.1) 100%);
+  --bar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
+  --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
+  --dock-active: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  --specular-top: rgba(255, 255, 255, 0.32);
+  --specular-edge: rgba(255, 255, 255, 0.14);
+  --inset-hi: rgba(255, 255, 255, 0.35);
+  --shadow-card: 0 24px 48px -14px rgba(0, 0, 0, 0.68);
+  --text-primary: #ffffff;
+  --text-silver: #dbeafe;
+  --text-muted: rgba(226, 232, 240, 0.58);
+  --hello-grad: linear-gradient(180deg, #ffffff 25%, rgba(224, 242, 254, 0.72) 100%);
+  --accent-cyan: #7dd3fc;
+  --accent-ice: #e0f2fe;
+  --accent-mint: #6ee7b7;
+  --accent-rose: #fda4af;
+  --btn-primary-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.88) 55%, rgba(125, 211, 252, 0.92) 100%);
+  --btn-primary-text: #03050b;
+  --btn-primary-border: #ffffff;
+  --btn-sec-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+  --field-bg: rgba(255, 255, 255, 0.07);
+  --route-bg: radial-gradient(circle at 50% 50%, rgba(125, 211, 252, 0.12), rgba(3, 4, 7, 0.72));
+  --ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+[data-theme="white"] {
+  color-scheme: light;
+  --bg-deep: #f4f7fb;
+  --stage-bg: radial-gradient(circle at 50% 0%, #e0edff 0%, #f4f7fb 75%);
+  --orb-1: radial-gradient(circle, rgba(56, 189, 248, 0.32), rgba(147, 197, 253, 0.15) 70%, transparent);
+  --orb-2: radial-gradient(circle, rgba(52, 211, 153, 0.24), rgba(167, 243, 208, 0.12) 70%, transparent);
+  --orb-3: radial-gradient(circle, rgba(167, 139, 250, 0.22), transparent 70%);
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.56) 55%, rgba(255, 255, 255, 0.74) 100%);
+  --glass-hi-bg: linear-gradient(145deg, rgba(224, 242, 254, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%);
+  --bar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.68));
+  --dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72));
+  --dock-active: linear-gradient(180deg, #ffffff, rgba(224, 242, 254, 0.85));
+  --specular-top: rgba(255, 255, 255, 1);
+  --specular-edge: rgba(15, 23, 42, 0.09);
+  --inset-hi: rgba(255, 255, 255, 0.95);
+  --shadow-card: 0 18px 40px -12px rgba(15, 23, 42, 0.1);
+  --text-primary: #0f172a;
+  --text-silver: #334155;
+  --text-muted: #64748b;
+  --hello-grad: linear-gradient(180deg, #0f172a 25%, #475569 100%);
+  --accent-cyan: #0284c7;
+  --accent-ice: #0369a1;
+  --accent-mint: #059669;
+  --accent-rose: #e11d48;
+  --btn-primary-bg: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  --btn-primary-text: #ffffff;
+  --btn-primary-border: #334155;
+  --btn-sec-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.7));
+  --field-bg: rgba(255, 255, 255, 0.82);
+  --route-bg: radial-gradient(circle at 50% 50%, rgba(2, 132, 199, 0.08), rgba(241, 245, 249, 0.9));
+}
+
+[data-theme="grey"] {
+  color-scheme: dark;
+  --bg-deep: #181a1f;
+  --stage-bg: radial-gradient(circle at 50% 0%, #272b34 0%, #181a1f 75%);
+  --orb-1: radial-gradient(circle, rgba(148, 163, 184, 0.28), rgba(100, 116, 139, 0.08) 70%, transparent);
+  --orb-2: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+  --orb-3: radial-gradient(circle, rgba(203, 213, 225, 0.16), transparent 70%);
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.05) 55%, rgba(255, 255, 255, 0.09) 100%);
+  --glass-hi-bg: linear-gradient(145deg, rgba(203, 213, 225, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
+  --bar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.06));
+  --dock-bg: linear-gradient(180deg, rgba(45, 50, 60, 0.85), rgba(30, 34, 42, 0.78));
+  --dock-active: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.1));
+  --specular-top: rgba(255, 255, 255, 0.36);
+  --specular-edge: rgba(255, 255, 255, 0.16);
+  --inset-hi: rgba(255, 255, 255, 0.32);
+  --shadow-card: 0 22px 44px -14px rgba(0, 0, 0, 0.48);
+  --text-primary: #f8fafc;
+  --text-silver: #e2e8f0;
+  --text-muted: #94a3b8;
+  --hello-grad: linear-gradient(180deg, #ffffff 25%, #cbd5e1 100%);
+  --accent-cyan: #93c5fd;
+  --accent-ice: #e2e8f0;
+  --accent-mint: #6ee7b7;
+  --accent-rose: #fda4af;
+  --btn-primary-bg: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
+  --btn-primary-text: #0f172a;
+  --btn-primary-border: #ffffff;
+  --btn-sec-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+  --field-bg: rgba(255, 255, 255, 0.08);
+  --route-bg: radial-gradient(circle at 50% 50%, rgba(148, 163, 184, 0.14), rgba(20, 22, 27, 0.8));
+}
+
+[data-theme="black"] {
+  color-scheme: dark;
+  --bg-deep: #000000;
+  --stage-bg: #000000;
+  --orb-1: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent 70%);
+  --orb-2: radial-gradient(circle, rgba(56, 189, 248, 0.1), transparent 70%);
+  --orb-3: transparent;
+  --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 60%, rgba(255, 255, 255, 0.04) 100%);
+  --glass-hi-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.025) 100%);
+  --bar-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  --dock-bg: linear-gradient(180deg, rgba(18, 18, 18, 0.92), rgba(5, 5, 5, 0.95));
+  --dock-active: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.05));
+  --specular-top: rgba(255, 255, 255, 0.28);
+  --specular-edge: rgba(255, 255, 255, 0.11);
+  --inset-hi: rgba(255, 255, 255, 0.24);
+  --shadow-card: 0 24px 50px rgba(0, 0, 0, 0.95);
+  --text-primary: #ffffff;
+  --text-silver: #d4d4d8;
+  --text-muted: #71717a;
+  --hello-grad: linear-gradient(180deg, #ffffff 25%, #a1a1aa 100%);
+  --accent-cyan: #7dd3fc;
+  --accent-ice: #f4f4f5;
+  --accent-mint: #34d399;
+  --accent-rose: #fb7185;
+  --btn-primary-bg: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+  --btn-primary-text: #000000;
+  --btn-primary-border: #ffffff;
+  --btn-sec-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  --field-bg: rgba(255, 255, 255, 0.05);
+  --route-bg: #000000;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.refraction-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--stage-bg);
+  transition: background 0.35s ease;
+}
+
+.prism-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(65px);
+  will-change: transform;
+  animation: prismFloat 16s ease-in-out infinite alternate;
+}
+
+.orb-cyan { width: 340px; height: 340px; top: -90px; left: -70px; background: var(--orb-1); }
+.orb-mint { width: 300px; height: 300px; top: 38%; right: -90px; background: var(--orb-2); animation-delay: -6s; }
+.orb-violet { width: 280px; height: 280px; bottom: 4%; left: 10%; background: var(--orb-3); animation-delay: -11s; }
+
+@keyframes prismFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(28px, 34px, 0) scale(1.12); }
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 540px);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: calc(12px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom));
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--specular-edge);
+  border-top-color: var(--specular-top);
+  border-left-color: var(--specular-edge);
+  box-shadow:
+    var(--shadow-card),
+    inset 0 1px 1px 0 var(--inset-hi),
+    inset 0 -1px 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border-radius: 28px;
+  position: relative;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-sheen {
+  overflow: hidden;
+}
+
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.03) 34%,
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.topbar {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: var(--bar-bg);
+  border: 1px solid var(--specular-edge);
+  border-top-color: var(--specular-top);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18), inset 0 1px 0 var(--inset-hi);
+}
+
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo {
+  height: 38px; width: 38px; border-radius: 13px;
+  background: var(--btn-primary-bg);
+  border: 1px solid var(--btn-primary-border);
+  display: grid; place-items: center;
+  color: var(--btn-primary-text); font-weight: 900; font-size: 16px;
+  box-shadow: 0 6px 20px rgba(125, 211, 252, 0.25), inset 0 1px 0 var(--inset-hi);
+}
+.brand-name { font-weight: 850; letter-spacing: 0.14em; font-size: 12px; color: var(--text-primary); }
+.brand-sub { font-size: 9px; color: var(--accent-cyan); letter-spacing: 0.16em; margin-top: 2px; font-weight: 750; }
+.top-btns { display: flex; gap: 8px; }
+
+button, input { font: inherit; }
+button {
+  color: inherit; border: 0; cursor: pointer; user-select: none;
+  transition: transform 0.2s var(--ease-spring), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+button:active:not(:disabled) { transform: scale(0.95); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.round {
+  height: 38px; width: 38px; border-radius: 13px;
+  background: var(--btn-sec-bg);
+  border: 1px solid var(--specular-edge);
+  border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 0 var(--inset-hi);
+  display: grid; place-items: center; color: var(--text-primary); font-size: 15px;
+}
+.round:hover { border-color: var(--accent-cyan); }
+
+.view { display: none; }
+.view.active { display: block; animation: glassAppear 0.4s var(--ease-fluid) forwards; }
+
+@keyframes glassAppear {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.eyebrow { font-size: 10px; color: var(--text-muted); letter-spacing: 0.18em; text-transform: uppercase; font-weight: 750; }
+.hello {
+  font-size: 32px; letter-spacing: -0.035em; margin: 4px 0 4px; font-weight: 850;
+  background: var(--hello-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sub { color: var(--text-muted); font-size: 13px; line-height: 1.5; }
+
+.runner-bar {
+  margin-top: 14px; padding: 12px 15px; border-radius: 22px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--glass-bg); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15), inset 0 1px 0 var(--inset-hi);
+}
+.runner-left { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(135deg, rgba(125, 211, 252, 0.45), rgba(59, 130, 246, 0.15));
+  border: 1px solid var(--specular-top);
+  box-shadow: inset 0 1px 1px var(--inset-hi), 0 4px 14px rgba(56, 189, 248, 0.25);
+  display: grid; place-items: center; font-size: 12px; font-weight: 850; color: var(--text-primary);
+}
+.runner-title { font-size: 13px; font-weight: 750; color: var(--text-primary); }
+.runner-sub { font-size: 9px; color: var(--accent-mint); letter-spacing: 0.14em; font-weight: 750; margin-top: 2px; }
+.pill-btn {
+  padding: 8px 14px; border-radius: 99px;
+  background: var(--btn-sec-bg); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 0 var(--inset-hi); font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--text-primary);
+}
+
+.hero { margin-top: 14px; padding: 24px 20px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; }
+.status {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-mint);
+  background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.35); border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 0 var(--inset-hi); padding: 5px 11px; border-radius: 99px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-mint); box-shadow: 0 0 10px var(--accent-mint); animation: pulseDot 2s infinite; }
+@keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+
+.hero-num {
+  font-size: 56px; font-weight: 850; letter-spacing: -0.04em; margin: 14px 0 2px; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--text-primary);
+}
+.hero-num small { font-size: 15px; color: var(--text-muted); font-weight: 600; letter-spacing: 0.04em; }
+
+.progress-bar {
+  margin-top: 14px; height: 7px; border-radius: 99px; background: rgba(128, 128, 128, 0.22);
+  border: 1px solid var(--specular-edge); padding: 1px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; width: 12%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-cyan), var(--accent-mint));
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.65); transition: width 0.7s var(--ease-fluid);
+}
+.hero-bottom {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; padding: 12px 14px;
+  border-radius: 18px; background: rgba(128, 128, 128, 0.08); border: 1px solid var(--specular-edge); box-shadow: inset 0 1px 0 var(--inset-hi);
+}
+.mini-stat { font-size: 10px; letter-spacing: 0.14em; color: var(--text-muted); font-weight: 750; }
+.mini-stat b { display: block; color: var(--text-primary); font-size: 18px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+
+.actions { display: flex; gap: 10px; margin-top: 18px; }
+.primary {
+  flex: 1.45; height: 54px; border-radius: 99px; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border);
+  color: var(--btn-primary-text); font-weight: 850; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+  box-shadow: 0 12px 30px rgba(125, 211, 252, 0.42), inset 0 2px 2px #fff; position: relative;
+}
+.primary.pulse-ring::before {
+  content: ""; position: absolute; inset: -4px; border-radius: 99px; border: 1.5px solid rgba(255, 255, 255, 0.55);
+  animation: ringPulse 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite; pointer-events: none;
+}
+@keyframes ringPulse { 0% { transform: scale(0.98); opacity: 0.85; } 70% { transform: scale(1.04, 1.15); opacity: 0; } 100% { transform: scale(1.04, 1.15); opacity: 0; } }
+
+.secondary {
+  flex: 1; height: 54px; border-radius: 99px; background: var(--btn-sec-bg); border: 1px solid var(--specular-edge);
+  border-top-color: var(--specular-top); box-shadow: inset 0 1px 0 var(--inset-hi), 0 8px 20px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); font-size: 12px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-primary);
+}
+.danger {
+  flex: 1; height: 54px; border-radius: 99px; background: linear-gradient(180deg, rgba(251, 113, 133, 0.24), rgba(244, 63, 94, 0.1));
+  border: 1px solid rgba(253, 164, 175, 0.38); border-top-color: var(--specular-top); box-shadow: inset 0 1px 0 var(--inset-hi);
+  color: var(--accent-rose); font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+.section-head { display: flex; align-items: center; justify-content: space-between; margin: 24px 2px 10px; }
+.section-head h2 { font-size: 14px; margin: 0; font-weight: 750; color: var(--text-primary); letter-spacing: 0.03em; }
+.text-btn { background: none; color: var(--accent-cyan); font-size: 11px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.stats { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 10px; }
+.stat { padding: 16px; border-radius: 24px; min-width: 0; transition: transform 0.22s var(--ease-fluid); }
+.stat.hi { background: var(--glass-hi-bg); }
+.stat-icon {
+  width: 30px; height: 30px; border-radius: 10px; background: var(--btn-sec-bg); border: 1px solid var(--specular-edge);
+  border-top-color: var(--specular-top); box-shadow: inset 0 1px 0 var(--inset-hi); display: grid; place-items: center; font-size: 13px; color: var(--text-primary);
+}
+.stat-value { font-size: 23px; font-weight: 850; margin-top: 12px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.stat-label { font-size: 11px; color: var(--text-muted); margin-top: 3px; font-weight: 500; }
+
+.quick-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.tile {
+  padding: 14px 15px; border-radius: 22px; text-align: left; display: flex; align-items: center; gap: 12px;
+  background: var(--glass-bg); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.14), inset 0 1px 0 var(--inset-hi); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.tile-ico {
+  width: 38px; height: 38px; border-radius: 13px; flex: none; display: grid; place-items: center; font-size: 17px;
+  background: linear-gradient(180deg, rgba(125, 211, 252, 0.32), rgba(56, 189, 248, 0.1)); border: 1px solid var(--specular-top); box-shadow: inset 0 1px 0 var(--inset-hi); color: var(--text-primary);
+}
+.tile b { display: block; font-size: 12px; letter-spacing: 0.05em; color: var(--text-primary); }
+.tile span { display: block; font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+.activity { padding: 16px 18px; }
+.activity-row { display: flex; justify-content: space-between; align-items: center; }
+.activity-title { font-size: 13px; font-weight: 750; color: var(--text-primary); }
+.activity-meta { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+.empty { padding: 22px 12px; text-align: center; color: var(--text-muted); font-size: 12px; line-height: 1.6; }
+
+.page-title { font-size: 27px; letter-spacing: -0.03em; margin: 4px 0 4px; font-weight: 850; color: var(--text-primary); }
+.track-card { padding: 20px; margin-top: 14px; }
+.track-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.metric {
+  background: var(--btn-sec-bg); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 0 var(--inset-hi); border-radius: 18px; padding: 12px 8px; text-align: center;
+}
+.metric b { display: block; font-size: 22px; font-weight: 850; font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.metric span { display: block; font-size: 9px; letter-spacing: 0.15em; color: var(--text-muted); margin-top: 4px; font-weight: 750; }
+
+.route {
+  height: 195px; border-radius: 20px; background: var(--route-bg); border: 1px solid var(--specular-edge);
+  box-shadow: inset 0 2px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--inset-hi); overflow: hidden;
+}
+.route canvas { width: 100%; height: 100%; display: block; }
+
+.legend {
+  display: flex; justify-content: center; gap: 18px; margin: 12px 0 16px; padding: 8px 14px; border-radius: 99px;
+  background: var(--btn-sec-bg); border: 1px solid var(--specular-edge); box-shadow: inset 0 1px 0 var(--inset-hi);
+  font-size: 11px; color: var(--text-primary); font-weight: 600;
+}
+.legend i { display: inline-block; width: 12px; height: 3px; border-radius: 99px; vertical-align: middle; margin-right: 6px; }
+.track-actions { display: flex; gap: 10px; margin-top: 12px; }
+
+.history-item { padding: 15px 18px; margin-bottom: 10px; border-radius: 22px; display: flex; justify-content: space-between; align-items: center; }
+.history-item b { font-size: 15px; color: var(--text-primary); }
+.history-item small { display: block; color: var(--text-muted); font-size: 11px; margin-top: 4px; }
+
+.field {
+  width: 100%; background: var(--field-bg); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 0 var(--inset-hi); border-radius: 16px; padding: 13px 14px; color: var(--text-primary); font-size: 13px; outline: none;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.field:focus { border-color: var(--accent-cyan); }
+.field::placeholder { color: var(--text-muted); }
+
+.chatbox { height: 46dvh; min-height: 250px; max-height: 430px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+.bubble {
+  max-width: 86%; padding: 12px 15px; border-radius: 20px; border-bottom-left-radius: 5px;
+  background: var(--btn-sec-bg); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 0 var(--inset-hi); font-size: 13px; line-height: 1.55; align-self: flex-start; color: var(--text-primary);
+}
+.bubble.user {
+  align-self: flex-end; border-bottom-left-radius: 20px; border-bottom-right-radius: 5px;
+  background: linear-gradient(145deg, rgba(125, 211, 252, 0.32), rgba(56, 189, 248, 0.14)); border-color: rgba(56, 189, 248, 0.45);
+}
+.chatrow { display: flex; gap: 8px; margin-top: 10px; }
+.chatrow .field { min-width: 0; }
+.chatrow button { width: 52px; flex: none; border-radius: 16px; }
+
+.quick { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+.quick::-webkit-scrollbar { display: none; }
+.chip {
+  white-space: nowrap; border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  background: var(--btn-sec-bg); box-shadow: inset 0 1px 0 var(--inset-hi); border-radius: 99px;
+  padding: 8px 14px; font-size: 11px; font-weight: 650; color: var(--text-primary);
+}
+
+/* Advanced Music Player Styles */
+.music-player { padding: 20px; margin-top: 14px; }
+.cover {
+  height: 170px; border-radius: 22px;
+  background: radial-gradient(circle at 30% 20%, rgba(125, 211, 252, 0.32), rgba(15, 23, 42, 0.45) 65%, rgba(139, 92, 246, 0.25));
+  border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 1px var(--inset-hi), 0 14px 30px rgba(0, 0, 0, 0.22);
+  display: grid; place-items: center; font-size: 44px; color: var(--text-primary);
+  position: relative; overflow: hidden;
+}
+.cover::before, .cover::after { content: ""; position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.22); }
+.cover::before { width: 200px; height: 200px; }
+.cover::after { width: 130px; height: 130px; }
+
+.music-info-row { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
+.music-title { font-size: 17px; font-weight: 850; letter-spacing: -0.02em; }
+.music-artist { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+.fav-btn {
+  background: none; font-size: 20px; color: var(--text-muted); padding: 4px;
+  transition: transform 0.2s var(--ease-spring), color 0.2s ease;
+}
+.fav-btn.is-fav { color: var(--accent-rose); transform: scale(1.1); }
+
+.progress { width: 100%; margin: 14px 0 4px; accent-color: var(--accent-cyan); }
+.time-row { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+.music-controls { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 14px 0; }
+.play {
+  height: 52px; width: 52px; border-radius: 50%; background: var(--btn-primary-bg); border: 1px solid var(--btn-primary-border);
+  color: var(--btn-primary-text); font-size: 16px; font-weight: 900;
+  box-shadow: 0 10px 28px rgba(125, 211, 252, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.45);
+}
+.music-controls button:not(.play) {
+  background: var(--btn-sec-bg); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 0 var(--inset-hi); width: 40px; height: 40px; border-radius: 50%; font-size: 15px; color: var(--text-primary);
+}
+
+.playlist-section { margin-top: 14px; }
+.playlist-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.tab-btn {
+  flex: 1; padding: 7px; border-radius: 12px; font-size: 10px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--btn-sec-bg); border: 1px solid var(--specular-edge); color: var(--text-muted);
+}
+.tab-btn.active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-border); }
+
+.playlist-list { max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+.playlist-item {
+  padding: 9px 12px; border-radius: 14px; background: rgba(128, 128, 128, 0.06); border: 1px solid var(--specular-edge);
+  display: flex; align-items: center; justify-content: space-between; font-size: 12px; cursor: pointer;
+}
+.playlist-item:hover { background: rgba(128, 128, 128, 0.12); }
+.playlist-item.playing { border-color: var(--accent-cyan); background: rgba(125, 211, 252, 0.1); }
+.playlist-item-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
+
+/* Settings & Theme Customise */
+.settings-card { padding: 16px 18px; border-radius: 22px; margin-bottom: 12px; }
+.theme-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.theme-header span:first-child { font-size: 13px; font-weight: 750; color: var(--text-primary); }
+.theme-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.theme-opt {
+  padding: 10px 6px; border-radius: 16px; background: var(--btn-sec-bg); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 10px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+}
+.theme-opt.active { border-color: var(--accent-cyan); color: var(--text-primary); box-shadow: 0 0 0 1px var(--accent-cyan), 0 8px 20px rgba(56, 189, 248, 0.22); }
+.swatch { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.45); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35); }
+.swatch-dark { background: radial-gradient(circle at 30% 30%, #1e3a8a, #030407); }
+.swatch-white { background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1); border-color: rgba(15, 23, 42, 0.25); }
+.swatch-grey { background: radial-gradient(circle at 30% 30%, #64748b, #1e293b); }
+.swatch-black { background: radial-gradient(circle at 30% 30%, #27272a, #000000); }
+
+.settings-row { padding: 15px 18px; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 13px; color: var(--text-primary); }
+.switch {
+  appearance: none; -webkit-appearance: none; width: 46px; height: 26px; border-radius: 99px;
+  background: rgba(128, 128, 128, 0.25); border: 1px solid var(--specular-edge); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+  position: relative; cursor: pointer; transition: background 0.25s ease, border-color 0.25s ease;
+}
+.switch::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff, #e2e8f0); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); transition: transform 0.25s var(--ease-spring);
+}
+.switch:checked { background: rgba(52, 211, 153, 0.38); border-color: var(--accent-mint); }
+.switch:checked::after { transform: translateX(20px); }
+
+.small-note { font-size: 11px; color: var(--text-muted); line-height: 1.55; margin-top: 12px; }
+
+.bottomnav {
+  position: fixed; z-index: 25; bottom: calc(10px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  width: min(calc(100% - 24px), 516px); padding: 6px; border-radius: 26px; background: var(--dock-bg);
+  backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35), inset 0 1px 1px var(--inset-hi);
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+}
+.navbtn {
+  background: none; color: var(--text-muted); font-size: 9px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 8px 2px; display: grid; gap: 4px; justify-items: center; border-radius: 20px;
+}
+.navbtn span:first-child { font-size: 17px; }
+.navbtn.active {
+  color: var(--text-primary); background: var(--dock-active); border: 1px solid var(--specular-edge); border-top-color: var(--specular-top);
+  box-shadow: inset 0 1px 0 var(--inset-hi), 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.navbtn.active span:first-child { color: var(--accent-cyan); }
+
+.toast {
+  position: fixed; bottom: calc(88px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%) translateY(8px);
+  background: var(--dock-bg); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--specular-edge); border-top-color: var(--specular-top); color: var(--text-primary);
+  border-radius: 99px; padding: 10px 18px; font-size: 11px; font-weight: 700;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 var(--inset-hi);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s var(--ease-fluid); z-index: 35; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media(prefers-reduced-motion:reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media(min-width: 540px) { .app { padding-top: 18px; } .hero-num { font-size: 60px; } }
+</style>
+</head>
+<body>
+
+<div class="refraction-stage" aria-hidden="true">
+  <div class="prism-orb orb-cyan"></div>
+  <div class="prism-orb orb-mint"></div>
+  <div class="prism-orb orb-violet"></div>
+</div>
+
+<div class="app" id="app">
+<header class="topbar">
+ <div class="brand">
+  <div class="logo">H</div>
+  <div>
+   <div class="brand-name">HUN'S HEALTH</div>
+   <div class="brand-sub">LIQUID GLASS OS 2.0</div>
+  </div>
+ </div>
+ <div class="top-btns">
+  <button class="round" onclick="showView('music')" aria-label="Music">♫</button>
+  <button class="round" id="settingsShortcut" aria-label="Settings">⚙</button>
+ </div>
+</header>
+
+<main>
+<section class="view active" id="home">
+ <div class="eyebrow" id="todayLabel">YOUR DASHBOARD</div>
+ <h1 class="hello">Move at your pace.</h1>
+ <div class="sub">Small steps still count. Keep it steady.</div>
+
+ <div class="runner-bar">
+  <div class="runner-left">
+   <div class="avatar" id="runnerAvatar">＋</div>
+   <div>
+    <div class="runner-title" id="runnerName">No runner added</div>
+    <div class="runner-sub" id="runnerSub">ADD A RUNNER TO BEGIN</div>
+   </div>
+  </div>
+  <button class="pill-btn" id="addRunnerBtn" type="button">＋ ADD RUNNER</button>
+ </div>
+
+ <div class="glass glass-sheen hero">
+  <div class="hero-top">
+   <span class="eyebrow">TODAY'S TELEMETRY</span>
+   <span class="status"><i class="dot"></i> GPS READY</span>
+  </div>
+  <div class="hero-num" id="todayDistance">0.00 <small>km</small></div>
+  <div class="sub">Distance recorded today</div>
+  <div class="progress-bar"><div class="progress-fill" id="todayProgress"></div></div>
+  <div class="hero-bottom">
+   <div class="mini-stat">MOVING TIME<b id="todayTime">00:00</b></div>
+   <div class="mini-stat">SESSIONS<b id="todaySessions">0</b></div>
+  </div>
+  <div class="actions">
+   <button class="primary pulse-ring" onclick="showView('track')">▶ START RUN</button>
+   <button class="secondary" onclick="showView('history')">HISTORY</button>
+  </div>
+ </div>
+
+ <div class="section-head"><h2>Performance overview</h2><span class="eyebrow">ALL TIME</span></div>
+ <div class="stats">
+  <div class="glass glass-sheen stat hi"><div class="stat-icon">↗</div><div class="stat-value" id="allDistance">0.00 km</div><div class="stat-label">Total distance</div></div>
+  <div class="glass stat"><div class="stat-icon">◷</div><div class="stat-value" id="allTime">0 min</div><div class="stat-label">Time moving</div></div>
+  <div class="glass stat"><div class="stat-icon">◎</div><div class="stat-value" id="allSessions">0</div><div class="stat-label">Activities</div></div>
+  <div class="glass stat"><div class="stat-icon">✦</div><div class="stat-value" id="bestDistance">0.00 km</div><div class="stat-label">Longest activity</div></div>
+ </div>
+
+ <div class="quick-tiles">
+  <button class="tile" onclick="showView('ai')"><div class="tile-ico">✧</div><div><b>HUN AI</b><span>Wellness coach</span></div></button>
+  <button class="tile" onclick="showView('music')"><div class="tile-ico">♫</div><div><b>MUSIC</b><span>Local audio</span></div></button>
+ </div>
+
+ <div class="section-head"><h2>Recent activity</h2><button class="text-btn" onclick="showView('history')">See all</button></div>
+ <div id="recentList" class="glass activity"><div class="empty">Your completed activities will show here.</div></div>
+</section>
+
+<section class="view" id="track">
+ <div class="eyebrow">LIVE SESSION</div>
+ <h1 class="page-title">Activity tracker</h1>
+ <div class="sub">Go for a walk, jog or run. Your timer keeps going while you pause.</div>
+ <div class="glass glass-sheen track-card">
+  <div class="activity-row"><span class="eyebrow" id="trackStatus">READY TO START</span><span class="status"><i class="dot"></i> GPS</span></div>
+  <div class="track-metrics">
+   <div class="metric"><b id="liveDistance">0.00</b><span>DISTANCE (KM)</span></div>
+   <div class="metric"><b id="liveTime">00:00</b><span>DURATION</span></div>
+   <div class="metric"><b id="liveSpeed">0.0</b><span>SPEED (KM/H)</span></div>
+  </div>
+  <div class="route"><canvas id="routeCanvas"></canvas></div>
+  <div class="legend">
+   <span><i style="background:#7eb4ff;box-shadow:0 0 8px #7eb4ff"></i>Outbound route</span>
+   <span><i style="background:#ff777e;box-shadow:0 0 8px #ff777e"></i>Return route</span>
+  </div>
+  <div class="track-actions">
+   <button class="primary" id="startTrack">START RUN</button>
+   <button class="danger" id="finishTrack" disabled>STOP RUN</button>
+  </div>
+  <div class="small-note">GPS needs location permission and a secure connection (HTTPS). This screen draws your route on a plain canvas, not a map. Keep your phone safely with you and stay aware of your surroundings.</div>
+ </div>
+</section>
+
+<section class="view" id="history">
+ <div class="eyebrow">YOUR PROGRESS</div>
+ <h1 class="page-title">Activity history</h1>
+ <div class="sub">Saved on this device, so your records stay here when you reopen the app.</div>
+ <div class="section-head"><h2>All sessions</h2><span class="eyebrow" id="historyCount">0 SAVED</span></div>
+ <div id="historyList"></div>
+</section>
+
+<section class="view" id="ai">
+ <div class="eyebrow">HUN AI</div>
+ <h1 class="page-title">Your wellness assistant.</h1>
+ <div class="sub">Ask about activity, recovery, routines or your progress.</div>
+ <div class="glass chatbox" id="chatMessages"><div class="bubble">Hey! I'm HUN AI. I can help you understand your activity records and build balanced everyday habits. What's up?</div></div>
+ <div class="quick">
+  <button class="chip" data-prompt="Give me a gentle activity idea">Activity idea</button>
+  <button class="chip" data-prompt="Summarise my progress">My progress</button>
+  <button class="chip" data-prompt="How should I recover after activity?">Recovery</button>
+ </div>
+ <div class="chatrow"><input class="field" id="chatInput" placeholder="Message HUN AI..." maxlength="500"><button class="primary" id="sendChat">➤</button></div>
+ <div class="small-note">HUN AI uses built-in guidance in this offline version. Chat history is saved on this device. It is not a medical service and cannot diagnose health problems.</div>
+</section>
+
+<section class="view" id="settings">
+ <div class="eyebrow">PREFERENCES</div>
+ <h1 class="page-title">Settings</h1>
+ <div class="sub">Your app, your setup.</div>
+
+ <div class="section-head"><h2>Customise</h2><span class="eyebrow" id="activeThemeLabel">DARK</span></div>
+ <div class="glass glass-sheen settings-card">
+  <div class="theme-header">
+   <span>Interface Glass Theme</span>
+   <span class="eyebrow" style="color:var(--accent-cyan)">4 PRESETS</span>
+  </div>
+  <div class="theme-grid" role="radiogroup" aria-label="Choose glass theme">
+   <button type="button" class="theme-opt active" data-theme-choice="dark">
+    <i class="swatch swatch-dark"></i>
+    Dark
+   </button>
+   <button type="button" class="theme-opt" data-theme-choice="white">
+    <i class="swatch swatch-white"></i>
+    White
+   </button>
+   <button type="button" class="theme-opt" data-theme-choice="grey">
+    <i class="swatch swatch-grey"></i>
+    Grey
+   </button>
+   <button type="button" class="theme-opt" data-theme-choice="black">
+    <i class="swatch swatch-black"></i>
+    Black
+   </button>
+  </div>
+ </div>
+
+ <div class="section-head"><h2>App options</h2></div>
+ <div class="glass settings-row"><span>Keep activity history on this device</span><input class="switch" type="checkbox" id="saveToggle" checked></div>
+ <div class="glass settings-row"><span>Vibration feedback</span><input class="switch" type="checkbox" id="vibrateToggle"></div>
+ <div class="glass settings-row"><span>App version</span><span style="color:var(--accent-cyan);font-weight:750">v2.0.0 Glass</span></div>
+
+ <div class="section-head"><h2>Data</h2></div>
+ <div class="glass settings-row"><span>Export all app data</span><button class="text-btn" id="exportData">Export JSON</button></div>
+  <div class="glass settings-row"><span>Restore a backup</span><button class="text-btn" id="importDataBtn">Import JSON</button><input id="importDataFile" type="file" accept="application/json,.json" hidden></div>
+ <div class="glass settings-row"><span>Clear saved activity history</span><button class="text-btn" id="clearData" style="color:var(--accent-rose)">Clear</button></div>
+ <div class="small-note">Records are stored locally in your browser. Clearing browser site data or using a different browser/device can remove or separate your records.</div>
+</section>
+
+<section class="view" id="music">
+ <div class="eyebrow">YOUR SOUNDTRACK</div>
+ <h1 class="page-title">Music player</h1>
+ <div class="sub">Upload music, manage your playlist, and save favorites.</div>
+ <div class="glass glass-sheen music-player">
+  <div class="cover" id="coverArt">♫</div>
+  <div class="music-info-row">
+   <div>
+    <div class="music-title" id="songTitle">Nothing playing</div>
+    <div class="music-artist" id="songArtist">Choose or upload audio files below</div>
+   </div>
+   <button class="fav-btn" id="favBtn" aria-label="Favorite">♥</button>
+  </div>
+
+  <audio id="audio" preload="metadata"></audio>
+  <input type="range" class="progress" id="seekBar" min="0" max="100" value="0">
+  <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+
+  <div class="music-controls">
+   <button id="prevSong" aria-label="Previous">↶</button>
+   <button class="play" id="playPause" aria-label="Play">▶</button>
+   <button id="nextSong" aria-label="Next">↷</button>
+  </div>
+
+  <div class="playlist-section">
+   <div class="playlist-tabs">
+    <button class="tab-btn active" id="tabAll" onclick="setPlaylistTab('all')">All Tracks</button>
+    <button class="tab-btn" id="tabFav" onclick="setPlaylistTab('fav')">Favorites</button>
+   </div>
+   <div class="playlist-list" id="playlistContainer">
+    <div class="empty" style="padding:10px">No music added yet. Upload files below.</div>
+   </div>
+  </div>
+
+  <div class="eyebrow" style="margin-top:14px">UPLOAD MUSIC FROM DEVICE</div>
+  <input class="field" style="margin-top:7px" id="audioFiles" type="file" accept="audio/*" multiple>
+  <div class="small-note">Music files, favorites and playlists are saved on this device. Use media controls or switch between All Tracks and Favorites.</div>
+ </div>
+</section>
+</main>
+</div>
+
+<nav class="bottomnav">
+ <button class="navbtn active" data-view="home"><span>⌂</span>Home</button>
+ <button class="navbtn" data-view="track"><span>⌖</span>Track</button>
+ <button class="navbtn" data-view="history"><span>◷</span>History</button>
+ <button class="navbtn" data-view="ai"><span>✧</span>HUN AI</button>
+ <button class="navbtn" data-view="music"><span>♫</span>Music</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const STORE='huns_health_v1_data';
+const THEME_STORE='huns_health_theme';
+const FAV_STORE='huns_health_favorites';
+const THEME_META={dark:'#030407',white:'#f4f7fb',grey:'#181a1f',black:'#000000'};
+
+function applyTheme(t,announce=false){
+  const valid=['dark','white','grey','black'].includes(t)?t:'dark';
+  document.documentElement.setAttribute('data-theme',valid);
+  const meta=$('metaThemeColor');
+  if(meta)meta.setAttribute('content',THEME_META[valid]);
+  const lbl=$('activeThemeLabel');
+  if(lbl)lbl.textContent=valid.toUpperCase();
+  document.querySelectorAll('.theme-opt').forEach(btn=>{
+    btn.classList.toggle('active',btn.dataset.themeChoice===valid);
+  });
+  try{localStorage.setItem(THEME_STORE,valid)}catch(e){}
+  if(announce)toast('Theme: '+valid.charAt(0).toUpperCase()+valid.slice(1));
+  if($('track')&&$('track').classList.contains('active'))drawRoute();
+}
+
+document.querySelectorAll('.theme-opt').forEach(btn=>{
+  btn.addEventListener('click',()=>applyTheme(btn.dataset.themeChoice,true));
+});
+
+try{applyTheme(localStorage.getItem(THEME_STORE)||'dark',false)}catch(e){applyTheme('dark',false)}
+
+let data={sessions:[],save:true},watchId=null,started=false,startAt=0,elapsedBefore=0,tick=null,lastPoint=null,points=[],outbound=true,totalMeters=0,lastSpeed=0,sessionStartedAt=null;
+const PROFILE_STORE='huns_health_profiles_v2', CHAT_STORE='huns_health_chat_v2';
+let runners=[],activeRunnerId=null,chatHistory=[];
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(STORE)||'{}');data={sessions:Array.isArray(d.sessions)?d.sessions:[],save:d.save!==false}}catch(e){}
+  try{const p=JSON.parse(localStorage.getItem(PROFILE_STORE)||'{}');runners=Array.isArray(p.runners)?p.runners:[];activeRunnerId=p.activeRunnerId||null}catch(e){}
+  try{chatHistory=JSON.parse(localStorage.getItem(CHAT_STORE)||'[]');if(!Array.isArray(chatHistory))chatHistory=[]}catch(e){chatHistory=[]}
+  $('saveToggle').checked=data.save;renderRunner();renderChatHistory();renderAll();
+}
+function persist(){if(data.save){try{localStorage.setItem(STORE,JSON.stringify(data));localStorage.setItem(PROFILE_STORE,JSON.stringify({runners,activeRunnerId}));localStorage.setItem(CHAT_STORE,JSON.stringify(chatHistory))}catch(e){toast('Storage is full. Export your records.')}}}
+function persistProfiles(){try{localStorage.setItem(PROFILE_STORE,JSON.stringify({runners,activeRunnerId}))}catch(e){}}
+function activeRunner(){return runners.find(r=>r.id===activeRunnerId)||null}
+function renderRunner(){
+  const r=activeRunner();
+  $('runnerName').textContent=r?r.name:'No runner added';
+  $('runnerAvatar').textContent=r?r.name.trim().slice(0,2).toUpperCase():'＋';
+  $('runnerSub').textContent=r?'ACTIVE PROFILE · '+(runners.length)+' SAVED':'ADD A RUNNER TO BEGIN';
+}
+function addRunner(){
+  const name=prompt('Enter the runner name:');
+  if(!name||!name.trim())return;
+  const clean=name.trim().slice(0,32);
+  const runner={id:'runner_'+Date.now()+'_'+Math.random().toString(36).slice(2,7),name:clean};
+  runners.push(runner);activeRunnerId=runner.id;persistProfiles();renderRunner();toast(clean+' added');
+}
+function chooseRunner(){
+  if(!runners.length){addRunner();return}
+  const menu=runners.map((r,i)=>(i+1)+'. '+r.name).join('\\n');
+  const choice=prompt('Choose active runner by number:\\n'+menu+'\\n\\nEnter 0 to add a runner.');
+  if(choice===null)return;
+  if(choice.trim()==='0'){addRunner();return}
+  const n=Number(choice);
+  if(Number.isInteger(n)&&n>=1&&n<=runners.length){activeRunnerId=runners[n-1].id;persistProfiles();renderRunner();toast('Active runner: '+runners[n-1].name)}
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===name));if(name==='track')resizeCanvas();if(name==='history')renderHistory();window.scrollTo(0,0)}
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+window.addEventListener('resize',()=>{if($('track')&&$('track').classList.contains('active'))resizeCanvas()});
+$('settingsShortcut').onclick=()=>showView('settings');
+$('addRunnerBtn').onclick=addRunner;
+$('runnerName').onclick=chooseRunner;
+$('runnerAvatar').onclick=chooseRunner;
+$('runnerName').style.cursor='pointer';$('runnerAvatar').style.cursor='pointer';
+const fmtTime=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const fmtClock=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function todaySessions(){const key=new Date().toDateString();return data.sessions.filter(s=>new Date(s.date).toDateString()===key)}
+function renderAll(){const all=data.sessions,td=todaySessions(),dist=td.reduce((a,s)=>a+s.distance,0),secs=td.reduce((a,s)=>a+s.duration,0);$('todayDistance').innerHTML=dist.toFixed(2)+' <small>km</small>';$('todayTime').textContent=fmtTime(secs);$('todaySessions').textContent=td.length;if($('todayProgress'))$('todayProgress').style.width=Math.min(100,Math.max(8,(dist/5)*100))+'%';$('allDistance').textContent=all.reduce((a,s)=>a+s.distance,0).toFixed(2)+' km';$('allTime').textContent=Math.round(all.reduce((a,s)=>a+s.duration,0)/60)+' min';$('allSessions').textContent=all.length;$('bestDistance').textContent=(all.length?Math.max(...all.map(s=>s.distance)):0).toFixed(2)+' km';$('todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}).toUpperCase();const recent=all.slice().reverse().slice(0,2);$('recentList').innerHTML=recent.length?recent.map(sessionHTML).join(''):'<div class="empty">Your completed activities will show here.</div>';renderHistory()}
+function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function sessionHTML(s){return `<div class="activity-row" style="padding:9px 0"><div><div class="activity-title">${s.distance.toFixed(2)} km · ${fmtTime(s.duration)}</div><div class="activity-meta">${new Date(s.date).toLocaleString()} · ${escapeHTML(s.runnerName||'Runner')}</div></div><span class="eyebrow" style="color:var(--accent-cyan)">${s.avgSpeed.toFixed(1)} KM/H</span></div>`}
+function renderHistory(){$('historyCount').textContent=data.sessions.length+' SAVED';$('historyList').innerHTML=data.sessions.length?data.sessions.slice().reverse().map(s=>`<div class="glass history-item"><div><b>${s.distance.toFixed(2)} km</b><small>${new Date(s.date).toLocaleString()} · ${fmtTime(s.duration)} · ${escapeHTML(s.runnerName||'Runner')}</small></div><span class="eyebrow" style="color:var(--accent-cyan)">${s.avgSpeed.toFixed(1)} km/h</span></div>`).join(''):'<div class="glass empty">No activities saved yet. Start your first session when ready.</div>'}
+function resizeCanvas(){const c=$('routeCanvas'),r=c.getBoundingClientRect(),dpr=window.devicePixelRatio||1;c.width=Math.max(1,r.width*dpr);c.height=Math.max(1,r.height*dpr);const ctx=c.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);drawRoute()}
+function drawRoute(){const c=$('routeCanvas');if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth,h=c.clientHeight;const isLight=document.documentElement.getAttribute('data-theme')==='white';ctx.clearRect(0,0,w,h);ctx.strokeStyle=isLight?'rgba(15,23,42,0.06)':'rgba(255,255,255,0.05)';ctx.lineWidth=1;for(let x=20;x<w;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}for(let y=20;y<h;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}if(!points.length){ctx.fillStyle=isLight?'#64748b':'#8f9bad';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText('Your route will draw here',w/2,h/2);return}let minX=Math.min(...points.map(p=>p.x)),maxX=Math.max(...points.map(p=>p.x)),minY=Math.min(...points.map(p=>p.y)),maxY=Math.max(...points.map(p=>p.y)),dx=maxX-minX||1,dy=maxY-minY||1,scale=Math.min((w-38)/dx,(h-38)/dy),ox=(w-dx*scale)/2,oy=(h-dy*scale)/2;let split=points.findIndex(p=>p.returning);if(split<0)split=points.length;function line(arr,color){if(arr.length<2)return;ctx.beginPath();arr.forEach((p,i)=>{let x=19+(p.x-minX)*scale+(w-38-dx*scale)/2,y=19+(p.y-minY)*scale+(h-38-dy*scale)/2;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=3.5;ctx.lineCap='round';ctx.lineJoin='round';ctx.shadowColor=color;ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0}line(points.slice(0,split),'#7eb4ff');line(points.slice(Math.max(0,split-1)),'#ff777e');let p=points[points.length-1],x=19+(p.x-minX)*scale+(w-38-dx*scale)/2,y=19+(p.y-minY)*scale+(h-38-dy*scale)/2;ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=p.returning?'#ff777e':'#7eb4ff';ctx.fill()}
+function haversine(a,b){const R=6371000,rad=x=>x*Math.PI/180,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),v=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(v))}
+function updateTrackUI(){const duration=elapsedBefore+(started?(Date.now()-startAt)/1000:0);$('liveDistance').textContent=(totalMeters/1000).toFixed(2);$('liveTime').textContent=fmtTime(duration);$('liveSpeed').textContent=lastSpeed.toFixed(1);return duration}
+function acceptGPSPosition(pos){
+  const c=pos.coords;
+  if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||c.accuracy>60)return;
+  const current={lat:c.latitude,lon:c.longitude,time:pos.timestamp||Date.now()};
+  if(!lastPoint){
+    lastPoint=current;
+    points.push({x:0,y:0,returning:false,lat:current.lat,lon:current.lon});
+    drawRoute();
+    return;
+  }
+  const d=haversine(lastPoint,current);
+  if(d<2){lastPoint=current;return;}
+  if(d>100){lastPoint=current;return;}
+  totalMeters+=d;
+  const latRad=((current.lat+lastPoint.lat)/2)*Math.PI/180;
+  const dx=(current.lon-lastPoint.lon)*111320*Math.cos(latRad);
+  const dy=(current.lat-lastPoint.lat)*110540;
+  const previous=points[points.length-1]||{x:0,y:0};
+  const x=previous.x+dx, y=previous.y+dy;
+  const origin=points[0];
+  if(outbound&&points.length>2&&haversine({lat:origin.lat,lon:origin.lon},current)<haversine({lat:origin.lat,lon:origin.lon},lastPoint)-3)outbound=false;
+  points.push({x,y,returning:!outbound,lat:current.lat,lon:current.lon});
+  const seconds=Math.max(1,(current.time-lastPoint.time)/1000);
+  lastSpeed=c.speed!=null&&Number.isFinite(c.speed)&&c.speed>=0?c.speed*3.6:(d/seconds)*3.6;
+  lastPoint=current;
+  drawRoute();
+}
+function gpsError(err){
+  const msg=err&&err.code===1?'Location permission denied':err&&err.code===3?'GPS timed out. Move to an open area and retry':'GPS signal unavailable';
+  toast(msg);
+}
+function beginGPS(){
+  if(watchId!==null)navigator.geolocation.clearWatch(watchId);
+  watchId=navigator.geolocation.watchPosition(acceptGPSPosition,gpsError,{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+}
+function start(){
+  if(started)return;
+  if(!activeRunner()){toast('Add a runner profile first');showView('home');return;}
+  if(!navigator.geolocation){toast('GPS is not supported by this browser');return;}
+  if(!window.isSecureContext){toast('GPS needs HTTPS or localhost');return;}
+  started=true;
+  if(!sessionStartedAt)sessionStartedAt=new Date().toISOString();
+  startAt=Date.now();
+  $('trackStatus').textContent='SESSION IN PROGRESS';
+  $('startTrack').textContent='PAUSE';
+  $('finishTrack').disabled=false;
+  tick=setInterval(updateTrackUI,500);
+  beginGPS();
+  setTimeout(resizeCanvas,80);
+}
+function pauseResume(){
+  if(!started){start();return;}
+  if(watchId!==null){
+    navigator.geolocation.clearWatch(watchId);watchId=null;
+    elapsedBefore+=(Date.now()-startAt)/1000;started=false;clearInterval(tick);
+    $('startTrack').textContent='RESUME';$('trackStatus').textContent='PAUSED';lastSpeed=0;updateTrackUI();
+  }else{
+    started=true;startAt=Date.now();$('startTrack').textContent='PAUSE';$('trackStatus').textContent='SESSION IN PROGRESS';
+    tick=setInterval(updateTrackUI,500);beginGPS();
+  }
+}
+function finish(){if(!started&&watchId===null&&elapsedBefore===0)return;if(watchId!==null)navigator.geolocation.clearWatch(watchId);watchId=null;if(started)elapsedBefore+=(Date.now()-startAt)/1000;started=false;clearInterval(tick);const duration=Math.round(elapsedBefore),distance=totalMeters/1000;if(duration>0||distance>0){data.sessions.push({date:sessionStartedAt||new Date().toISOString(),duration,distance,avgSpeed:duration?distance/(duration/3600):0,runnerId:activeRunnerId,runnerName:activeRunner()?.name||'Unknown runner',points:points.map(p=>({x:p.x,y:p.y,returning:p.returning}))});persist();renderAll();toast('Activity saved on this device')}resetTrack()}
+function resetTrack(){started=false;elapsedBefore=0;totalMeters=0;lastSpeed=0;lastPoint=null;points=[];outbound=true;sessionStartedAt=null;clearInterval(tick);$('startTrack').textContent='START RUN';$('trackStatus').textContent='READY TO START';$('finishTrack').disabled=true;updateTrackUI();drawRoute()}
+$('startTrack').onclick=()=>{if(watchId!==null){pauseResume()}else if(started){pauseResume()}else{start()}};
+$('finishTrack').onclick=finish;
+$('saveToggle').onchange=e=>{data.save=e.target.checked;if(!data.save){toast('Auto-save paused. Existing saved records are kept.')}else{persist();toast('Saving enabled')}};
+function downloadJSON(obj,name){const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+$('exportData').onclick=async()=>{
+  const tracks=[];
+  for(const f of playlist){try{tracks.push({name:f.name,type:f.type,data:await fileToDataURL(f)})}catch(e){}}
+  downloadJSON({format:'huns-health-backup',version:2,exportedAt:new Date().toISOString(),data,runners,activeRunnerId,chatHistory,favorites:[...favorites],tracks},'huns-health-full-backup.json');
+  toast('Full app backup exported');
+};
+$('importDataBtn').onclick=()=>$('importDataFile').click();
+$('importDataFile').onchange=async e=>{
+  const f=e.target.files?.[0];if(!f)return;
+  try{
+    const backup=JSON.parse(await f.text());
+    if(backup.format!=='huns-health-backup'&&(!backup||!Array.isArray(backup.sessions)&&!backup.data?.sessions))throw new Error('Invalid backup');
+    const payload=backup.data||backup;
+    if(Array.isArray(payload.sessions))data={sessions:payload.sessions,save:true};
+    if(Array.isArray(backup.runners))runners=backup.runners;
+    if(backup.activeRunnerId)activeRunnerId=backup.activeRunnerId;
+    if(Array.isArray(backup.chatHistory))chatHistory=backup.chatHistory;
+    if(Array.isArray(backup.favorites))favorites=new Set(backup.favorites);
+    if(Array.isArray(backup.tracks)){
+      const files=[];
+      for(const t of backup.tracks){const res=await fetch(t.data);const blob=await res.blob();files.push(new File([blob],t.name,{type:t.type||blob.type}))}
+      playlist.forEach((_,i)=>URL.revokeObjectURL(objectUrls[i]));playlist=files;objectUrls=files.map(x=>URL.createObjectURL(x));songIndex=0;
+      await replaceMediaTracks(files);if(files.length)setSong(0,false);
+    }
+    persist();persistFavorites();persistProfiles();renderRunner();renderChatHistory();renderAll();renderPlaylist();toast('Backup restored');
+  }catch(err){toast('Could not restore this backup')}
+  e.target.value='';
+};
+$('clearData').onclick=()=>{if(confirm('Clear all saved HUN’S HEALTH activity records?')){data.sessions=[];persist();renderAll();toast('Activity history cleared')}};
+function aiReply(q){const s=q.toLowerCase();if(s.includes('progress')||s.includes('record')||s.includes('distance')){const km=data.sessions.reduce((a,x)=>a+x.distance,0),mins=Math.round(data.sessions.reduce((a,x)=>a+x.duration,0)/60);return `Your saved records show ${data.sessions.length} activities, ${km.toFixed(2)} km total, and ${mins} minutes recorded. Focus on consistency and how you feel, not chasing a number.`}if(s.includes('recover')||s.includes('rest'))return 'After activity, slow down gradually, drink water, and give yourself time to rest. A comfortable meal and enough sleep help your body recover. If you feel pain or unwell, stop and tell a trusted adult.';if(s.includes('idea')||s.includes('activity')||s.includes('routine'))return 'Try a relaxed 10 to 20 minute walk somewhere safe, or a few minutes of gentle stretching. Keep the pace comfortable and take breaks whenever you need.';if(s.includes('water')||s.includes('drink'))return 'Keep water available and drink regularly, especially when it is warm or you are active. You do not need to force huge amounts.';if(s.includes('sleep'))return 'A steady sleep routine can help your energy and recovery. Try winding down with less screen time before bed and keep a regular bedtime when possible.';return 'I can help with activity ideas, recovery basics and your saved progress. Keep things comfortable, take breaks, and involve a trusted adult if a health concern is worrying you.'}
+function renderChatHistory(){
+  const box=$('chatMessages');box.innerHTML='';
+  if(!chatHistory.length){const welcome=document.createElement('div');welcome.className='bubble';welcome.textContent="Hey! I'm HUN AI. I can help you understand your activity records and build balanced everyday habits. What's up?";box.appendChild(welcome);return}
+  chatHistory.forEach(m=>{const el=document.createElement('div');el.className='bubble'+(m.role==='user'?' user':'');el.textContent=m.text;box.appendChild(el)});
+  box.scrollTop=box.scrollHeight;
+}
+function sendChat(text){
+  const q=(text||$('chatInput').value).trim();if(!q)return;
+  const reply=aiReply(q);chatHistory.push({role:'user',text:q},{role:'assistant',text:reply});
+  if(chatHistory.length>100)chatHistory=chatHistory.slice(-100);
+  persist();renderChatHistory();$('chatInput').value='';
+}
+$('sendChat').onclick=()=>sendChat();$('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>sendChat(b.dataset.prompt));
+
+/* Advanced Music Player Logic with Playlist, Favorites & Uploads */
+const audio=$('audio');
+let playlist=[],objectUrls=[],songIndex=0,favorites=new Set(),playlistTab='all';
+const MEDIA_DB='huns_health_media_v2';
+function openMediaDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('IndexedDB unavailable'));return}const req=indexedDB.open(MEDIA_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('tracks'))req.result.createObjectStore('tracks',{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+async function saveMediaTracks(files){try{const db=await openMediaDB();await new Promise((resolve,reject)=>{const tx=db.transaction('tracks','readwrite'),store=tx.objectStore('tracks');files.forEach(f=>store.put({id:'track_'+Date.now()+'_'+Math.random().toString(36).slice(2),name:f.name,type:f.type,blob:f}));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}catch(e){toast('Music could not be saved by this browser')}}
+async function restoreMediaTracks(){try{const db=await openMediaDB();const rows=await new Promise((resolve,reject)=>{const req=db.transaction('tracks','readonly').objectStore('tracks').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)});db.close();rows.forEach(row=>{if(row.blob){playlist.push(new File([row.blob],row.name,{type:row.type||row.blob.type}));objectUrls.push(URL.createObjectURL(row.blob))}});if(playlist.length){setSong(0,false);renderPlaylist()}}catch(e){}}
+async function replaceMediaTracks(files){try{const db=await openMediaDB();await new Promise((resolve,reject)=>{const tx=db.transaction('tracks','readwrite');tx.objectStore('tracks').clear();files.forEach((f,i)=>tx.objectStore('tracks').put({id:'track_import_'+i+'_'+Date.now(),name:f.name,type:f.type,blob:f}));tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)});db.close()}catch(e){}}
+
+function loadFavorites(){
+  try{const favs=JSON.parse(localStorage.getItem(FAV_STORE)||'[]');favorites=new Set(favs)}catch(e){}
+}
+function persistFavorites(){
+  try{localStorage.setItem(FAV_STORE,JSON.stringify(Array.from(favorites)))}catch(e){}
+}
+loadFavorites();
+
+function renderPlaylist(){
+  const container=$('playlistContainer');
+  let list=playlist;
+  if(playlistTab==='fav'){
+    list=playlist.filter((f,i)=>favorites.has(i));
+  }
+  if(!list.length){
+    container.innerHTML=`<div class="empty" style="padding:10px">${playlistTab==='fav'?'No favorite tracks yet.':'No music added yet. Upload files below.'}</div>`;
+    return;
+  }
+  container.innerHTML=list.map(f=>{
+    const realIndex=playlist.indexOf(f);
+    const isPlaying=realIndex===songIndex;
+    const isFav=favorites.has(realIndex);
+    return `<div class="playlist-item ${isPlaying?'playing':''}" onclick="playSongIndex(${realIndex})">
+      <div class="playlist-item-title">${isPlaying?'▶ ':''}${f.name.replace(/\.[^.]+$/,'')}</div>
+      <div style="font-size:14px;color:${isFav?'var(--accent-rose)':'var(--text-muted)'}" onclick="event.stopPropagation();toggleFav(${realIndex})">♥</div>
+    </div>`;
+  }).join('');
+}
+
+function setPlaylistTab(tab){
+  playlistTab=tab;
+  $('tabAll').classList.toggle('active',tab==='all');
+  $('tabFav').classList.toggle('active',tab==='fav');
+  renderPlaylist();
+}
+
+function toggleFav(i){
+  if(favorites.has(i))favorites.delete(i);
+  else favorites.add(i);
+  persistFavorites();
+  renderPlaylist();
+  updateFavButton();
+}
+
+function updateFavButton(){
+  const favBtn=$('favBtn');
+  if(favorites.has(songIndex)){
+    favBtn.classList.add('is-fav');
+  }else{
+    favBtn.classList.remove('is-fav');
+  }
+}
+
+$('favBtn').onclick=()=>{
+  if(!playlist.length)return;
+  toggleFav(songIndex);
+};
+
+function setSong(i,autoplay=false){
+  if(!playlist.length)return;
+  songIndex=(i+playlist.length)%playlist.length;
+  const f=playlist[songIndex];
+  audio.src=objectUrls[songIndex];
+  $('songTitle').textContent=f.name.replace(/\.[^.]+$/,'');
+  $('songArtist').textContent='Local audio · '+(songIndex+1)+' of '+playlist.length;
+  $('coverArt').textContent='♫';
+  updateFavButton();
+  renderPlaylist();
+  if('mediaSession'in navigator){
+    navigator.mediaSession.metadata=new MediaMetadata({title:$('songTitle').textContent,artist:'HUN’S HEALTH',album:'Your device'});
+    navigator.mediaSession.setActionHandler('play',()=>audio.play());
+    navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
+    navigator.mediaSession.setActionHandler('previoustrack',()=>setSong(songIndex-1,true));
+    navigator.mediaSession.setActionHandler('nexttrack',()=>setSong(songIndex+1,true));
+  }
+  if(autoplay)audio.play().catch(()=>toast('Tap play to start audio'));
+}
+
+function playSongIndex(i){
+  setSong(i,true);
+}
+
+$('audioFiles').onchange=e=>{
+  const newFiles=Array.from(e.target.files||[]);
+  if(!newFiles.length)return;
+  newFiles.forEach(f=>{
+    playlist.push(f);
+    objectUrls.push(URL.createObjectURL(f));
+  });
+  saveMediaTracks(newFiles);
+  if(playlist.length===newFiles.length){
+    setSong(0,false);
+  }
+  renderPlaylist();
+  toast(newFiles.length+' track(s) added');
+};
+
+$('playPause').onclick=()=>{
+  if(!playlist.length){$('audioFiles').click();return}
+  if(audio.paused)audio.play().catch(()=>toast('Tap play to start audio'));
+  else audio.pause();
+};
+
+audio.onplay=()=>{$('playPause').textContent='Ⅱ';if('mediaSession'in navigator)navigator.mediaSession.playbackState='playing'};
+audio.onpause=()=>{$('playPause').textContent='▶';if('mediaSession'in navigator)navigator.mediaSession.playbackState='paused'};
+audio.ontimeupdate=()=>{$('seekBar').value=audio.duration?audio.currentTime/audio.duration*100:0;$('currentTime').textContent=fmtClock(audio.currentTime||0);$('duration').textContent=fmtClock(audio.duration||0)};
+$('seekBar').oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*e.target.value/100};
+$('prevSong').onclick=()=>{if(playlist.length)setSong(songIndex-1,true)};
+$('nextSong').onclick=()=>{if(playlist.length)setSong(songIndex+1,true)};
+audio.onended=()=>{if(playlist.length)setSong(songIndex+1,true)};
+
+let touchX=0,touchY=0;document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX;touchY=e.changedTouches[0].screenY},{passive:true});document.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchX,dy=e.changedTouches[0].screenY-touchY;if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0&&$('music').classList.contains('active'))showView('home');else if(dx>0&&!$('music').classList.contains('active'))showView('music')}},{passive:true});
+window.addEventListener('resize',()=>{if($('track').classList.contains('active'))resizeCanvas()});
+load();resizeCanvas();renderPlaylist();restoreMediaTracks();
+</script>
+</body>
+</html>
